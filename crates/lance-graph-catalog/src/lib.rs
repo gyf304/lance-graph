@@ -12,6 +12,7 @@
 
 pub mod catalog_provider;
 pub mod connector;
+#[cfg(feature = "namespace")]
 pub mod namespace;
 pub mod source_catalog;
 pub mod table_reader;
@@ -20,6 +21,7 @@ pub mod type_mapping;
 pub mod unity_catalog;
 
 // Existing exports
+#[cfg(feature = "namespace")]
 pub use namespace::DirNamespace;
 pub use source_catalog::{GraphSourceCatalog, InMemoryCatalog, SimpleTableSource};
 

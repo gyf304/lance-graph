@@ -47,6 +47,7 @@ pub enum GraphError {
     },
 
     /// Lance core error
+    #[cfg(feature = "lance")]
     #[snafu(display("Lance core error: {source}"))]
     LanceCore {
         source: lance::Error,
@@ -70,6 +71,7 @@ impl From<datafusion_common::DataFusionError> for GraphError {
     }
 }
 
+#[cfg(feature = "lance")]
 impl From<lance::Error> for GraphError {
     fn from(source: lance::Error) -> Self {
         Self::LanceCore {

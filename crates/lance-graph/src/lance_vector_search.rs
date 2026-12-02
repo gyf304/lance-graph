@@ -34,7 +34,9 @@
 use crate::ast::DistanceMetric;
 use crate::datafusion_planner::vector_ops;
 use crate::error::{GraphError, Result};
-use arrow::array::{Array, ArrayRef, Float32Array, UInt32Array};
+#[cfg(feature = "lance")]
+use arrow::array::Array;
+use arrow::array::{ArrayRef, Float32Array, UInt32Array};
 use arrow::compute::take;
 use arrow::datatypes::{DataType, Field, Schema};
 use arrow::record_batch::RecordBatch;
@@ -219,6 +221,7 @@ impl VectorSearch {
     ///     .search_lance(&dataset)
     ///     .await?;
     /// ```
+    #[cfg(feature = "lance")]
     pub async fn search_lance(&self, dataset: &lance::Dataset) -> Result<RecordBatch> {
         use arrow::compute::concat_batches;
         use futures::TryStreamExt;

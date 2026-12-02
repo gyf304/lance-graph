@@ -16,9 +16,13 @@ use datafusion_sql::unparser::dialect::{
     CustomDialect, DefaultDialect, MySqlDialect, PostgreSqlDialect, SqliteDialect,
 };
 use datafusion_sql::unparser::Unparser;
+#[cfg(feature = "lance")]
 use lance_graph_catalog::DirNamespace;
+#[cfg(feature = "lance")]
 use lance_namespace::models::DescribeTableRequest;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+#[cfg(feature = "lance")]
+use std::collections::HashSet;
 use std::sync::Arc;
 
 /// SQL dialect to use when generating SQL from Cypher queries.
@@ -243,6 +247,7 @@ impl CypherQuery {
     /// Execute the query using a namespace-backed table resolver.
     ///
     /// The namespace is provided by value and will be shared internally as needed.
+    #[cfg(feature = "lance")]
     pub async fn execute_with_namespace(
         &self,
         namespace: DirNamespace,
@@ -253,6 +258,7 @@ impl CypherQuery {
     }
 
     /// Execute the query using a shared namespace instance.
+    #[cfg(feature = "lance")]
     pub async fn execute_with_namespace_arc(
         &self,
         namespace: std::sync::Arc<DirNamespace>,
@@ -264,6 +270,7 @@ impl CypherQuery {
             .await
     }
 
+    #[cfg(feature = "lance")]
     async fn execute_with_namespace_internal(
         &self,
         namespace: std::sync::Arc<dyn lance_namespace::LanceNamespace + Send + Sync>,
@@ -667,6 +674,7 @@ impl CypherQuery {
     }
 
     /// Helper to build catalog and context using a namespace resolver
+    #[cfg(feature = "lance")]
     async fn build_catalog_and_context_from_namespace(
         &self,
         namespace: std::sync::Arc<dyn lance_namespace::LanceNamespace + Send + Sync>,
@@ -1925,6 +1933,7 @@ mod tests {
         assert!(sql.contains("p.name"));
     }
 
+    #[cfg(feature = "lance")]
     async fn write_lance_dataset(path: &std::path::Path, batch: arrow_array::RecordBatch) {
         use arrow_array::{RecordBatch, RecordBatchIterator};
         use lance::dataset::{Dataset, WriteParams};
@@ -1939,6 +1948,7 @@ mod tests {
             .expect("write lance dataset");
     }
 
+    #[cfg(feature = "lance")]
     fn build_people_batch() -> arrow_array::RecordBatch {
         use arrow_array::{ArrayRef, Int32Array, Int64Array, RecordBatch, StringArray};
         use arrow_schema::{DataType, Field, Schema};
@@ -1959,6 +1969,7 @@ mod tests {
         RecordBatch::try_new(schema, columns).expect("valid person batch")
     }
 
+    #[cfg(feature = "lance")]
     fn build_friendship_batch() -> arrow_array::RecordBatch {
         use arrow_array::{ArrayRef, Int64Array, RecordBatch};
         use arrow_schema::{DataType, Field, Schema};
@@ -1977,6 +1988,7 @@ mod tests {
         RecordBatch::try_new(schema, columns).expect("valid friendship batch")
     }
 
+    #[cfg(feature = "lance")]
     #[tokio::test]
     async fn executes_against_directory_namespace() {
         use arrow_array::StringArray;

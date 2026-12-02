@@ -14,14 +14,15 @@ categories = ["database", "data-structures", "science"]
 arrow-schema = "58.4"
 async-trait = "0.1"
 datafusion = { version = "54.1", default-features = false }
-lance-namespace = "13.0.0"
+lance-namespace = { version = "13.0.0", optional = true }
 reqwest = { version = "0.12", features = ["json"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 snafu = "0.8"
 
 [features]
-default = ["unity-catalog"]
+default = ["unity-catalog", "namespace"]
+namespace = ["dep:lance-namespace"]
 unity-catalog = ["dep:reqwest"]
 
 [dev-dependencies]

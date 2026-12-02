@@ -59,9 +59,9 @@ pub const MAX_VARIABLE_LENGTH_HOPS: u32 = 20;
 pub use config::{GraphConfig, NodeMapping, RelationshipMapping};
 pub use csr_index::{build_bidirectional_index, CsrIndex, CsrIndexBuilder};
 pub use error::{GraphError, Result};
-pub use lance_graph_catalog::{
-    DirNamespace, GraphSourceCatalog, InMemoryCatalog, SimpleTableSource,
-};
+#[cfg(feature = "lance")]
+pub use lance_graph_catalog::DirNamespace;
+pub use lance_graph_catalog::{GraphSourceCatalog, InMemoryCatalog, SimpleTableSource};
 // Catalog provider re-exports
 pub use lance_graph_catalog::{
     CatalogError, CatalogInfo, CatalogProvider, CatalogResult, ColumnInfo, Connector,
